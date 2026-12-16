@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>元素實驗室 · ChemLab</title>
-<meta name="description" content="自由配對 30 種元素，預測反應、觀察模擬動畫，從化學式讀懂生活中的化學。">
+<meta name="description" content="自由配對 30 種元素或 12 種化合物，預測反應、觀察模擬動畫，從化學式讀懂生活中的化學。">
 <style>
 *{box-sizing:border-box}
 :root{font-family:Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#162343;background:#f3f6fb;--violet:#5945dc;--muted:#596886;--line:#e1e6f0}
@@ -31,6 +31,72 @@ dialog{width:min(94%,510px);color:inherit;max-height:82vh}dialog::backdrop{backg
 @media(max-width:900px){main,nav{max-width:640px}article{display:block}section{margin-bottom:15px}#grid button{height:58px;font-size:12px;padding-top:9px}#grid b{font-size:21px}.title{padding:18px 0}h1{font-size:27px}.title p{font-size:13px}section>.spread{margin-bottom:8px}#hint{margin-top:10px}footer{padding-top:0}}
 @media(max-width:550px){nav{height:56px}nav b{font-size:20px}.logo{width:33px;height:33px}.row{gap:6px}nav button{padding:6px;font-size:13px;gap:4px}.title{flex-wrap:wrap;position:relative}.shuffle{position:absolute;right:0;top:15px;padding:7px 9px;font-size:13px}.title p{margin-top:9px}h2{font-size:17px}section{padding:12px;border-radius:17px}#grid{gap:5px}#grid button{height:54px;padding-top:11px;border-radius:9px}#grid b{font-size:18px}#grid small{font-size:9px;left:4px;top:3px}#grid button[aria-pressed=true]:after{width:12px;font-size:9px;line-height:12px}#stage{height:220px}#choices button{font-size:13px}#choices svg{display:none}.tabs{gap:1px;margin-bottom:9px}.tabs button{gap:4px;padding:6px;font-size:12px}#hint{font-size:12px}#caption{font-size:14px}.overlay{font-size:12px}#scenario{margin:9px 0 12px}#stage{scroll-margin-top:10px}#lab{scroll-margin-top:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.modes{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin:0 0 16px}
+.modes button{font-size:15px;background:white;color:#566584;border:1px solid var(--line);padding:11px 20px}
+.modes button[aria-pressed=true]{color:white;background:#503bca;border-color:#503bca}
+#challenge{margin-left:auto;background:#fff1cd;border-color:#f5d27d;color:#824709}
+#challenge:hover{background:#ffdf8c}
+#grid.solutions{grid-template-columns:repeat(3,minmax(0,1fr));min-height:auto}
+#grid.solutions button{height:99px;gap:6px}
+#grid.solutions b{font-size:22px}
+.acid{--bg:#ffe8ee;--ink:#a23357;--c:#dd5680}.base{--bg:#e5efff;--ink:#2157a5;--c:#5389ed}.salt{--bg:#dbf6ed;--ink:#087165;--c:#18ba94}
+#choices.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#choices.four button{padding:10px}
+#result strong{overflow-wrap:anywhere;line-height:1.55}
+#result .equation{font-size:17px}
+#quest{padding:2px 0;line-height:1.65}
+#quest h2{margin-bottom:14px}
+#quest .score{background:linear-gradient(125deg,#29225c,#5541ba);border-radius:18px;color:white;padding:22px;position:relative;overflow:hidden}
+#quest .score:after{content:"✦";font-size:154px;color:#ffffff0c;position:absolute;right:-5px;top:-42px;pointer-events:none}
+.score strong{color:#ffde86;font-size:26px}.score span{font-size:15px}
+#steps{display:flex;gap:8px;margin:20px 0 4px}#steps span{height:8px;border-radius:6px;flex:1;background:#ffffff33}
+#steps .current{background:#faf9ff}#steps .won{background:#76efd2}#steps .lost{background:#ffaf94}
+#brief{padding:20px 0 14px}#brief p{margin-top:7px}
+#partners{display:grid;gap:7px}
+#partners button{justify-content:flex-start;gap:14px;border:1px solid #d7ddec;text-align:left}
+#partners b{font-size:17px;color:var(--violet);min-width:100px}
+#partners .answer{background:#dff9f0;border-color:#52cfa9;color:#116c50;opacity:1}
+#partners .miss{background:#ffefea;opacity:1;color:#b04932}
+#questNote{margin-top:14px;color:#5d558d;font-size:14px}
+.reward{text-align:center;background:#f4f1ff;border-radius:15px;margin:12px 0;padding:18px}
+.reward b{display:block;font-size:23px}.reward strong{font-size:30px;color:#db8100}
+#content .primary{margin-top:10px}
+#content .alt{width:100%;background:#efebff;color:#5945dc;margin-top:10px}
+#stage .star{position:absolute;left:50%;top:40%;font-style:normal;pointer-events:none;color:#ffda75;text-shadow:0 1px 4px #f89e2a}
+@media(max-width:900px){
+ #grid.solutions button{height:70px;gap:3px}#grid.solutions b{font-size:18px}
+ #quest .score{padding:10px 14px}#steps{margin:8px 0}#quest h2{display:none}
+ #brief{padding:10px 0 0}#brief p,#questNote{font-size:13px;margin:4px 0}
+ #partners{grid-template-columns:repeat(3,1fr);gap:4px}
+ #partners button{flex-direction:column;justify-content:center;gap:2px;padding:7px 1px;font-size:13px}
+ #partners b{min-width:0;font-size:16px}
+ #result .equation{font-size:15px}
+}
+@media(max-width:550px){
+ .modes{gap:4px;margin-bottom:10px}.modes button{padding:9px 7px;font-size:13px}
+ .modes svg{display:none}#challenge{margin-left:0;flex:1}
+ .title{padding:12px 0}.shuffle{top:12px}#caption{font-size:13px;letter-spacing:0}
+}
+#free>.spread{margin-bottom:13px}
+#book{color:#5041a6}
+#badgeCount{font:700 13px Arial}
+.book{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+.badge{background:#f4f6fa;border:1px solid #e1e7f0;border-radius:14px;padding:12px;color:#5c6783}
+.badge span{font-size:20px}
+.badge p{font-size:13px;line-height:1.55;margin:7px 0}
+.badge.got{border-color:#ecd189;background:linear-gradient(145deg,#fff9e9,#ffedbd);color:#8b4e0a}
+.prize{margin-top:12px;color:#844b12;background:#fff2cc;width:100%;font-size:14px}
+.prize:hover:not(:disabled){background:#ffe6a3}
+@media(max-width:900px){#free>.spread{margin-bottom:7px}}
+@media(max-width:550px){
+ #badgeCount{display:none}
+ #book{font-size:13px}
+ .badge{padding:9px;font-size:14px}
+ .badge span{display:block}
+ #caption{font-size:12px}
+ #challenge{white-space:nowrap}
+}
+@media(max-width:365px){.modes button{font-size:12px;padding:9px 5px}.modes{gap:3px}}
 </style></head>
 <body>
 <svg style="display:none" xmlns="http://www.w3.org/2000/svg">
@@ -46,23 +112,32 @@ dialog{width:min(94%,510px);color:inherit;max-height:82vh}dialog::backdrop{backg
 </svg>
 <header><nav><div class="row"><svg class="logo"><use href="#atom"/></svg><b>Chem<span>Lab</span></b></div><div class="row"><button id="historyBtn"><svg><use href="#clock"/></svg>實驗紀錄</button><span class="divider"></span><button id="guide"><svg><use href="#help"/></svg>使用說明</button></div></nav></header>
 <main>
-<div class="title"><div><h1>元素實驗室</h1><p>選兩種元素，讀一讀實驗情境，預測它們相遇時的變化。</p></div><button id="random" class="shuffle"><svg><use href="#shuffle"/></svg>隨機配對</button></div>
+<div class="title"><div><h1>元素實驗室</h1><p id="intro">選兩種元素，讀一讀實驗情境，預測它們相遇時的變化。</p></div><button id="random" class="shuffle"><svg><use href="#shuffle"/></svg>隨機配對</button></div>
+<div class="modes" role="group" aria-label="練習模式">
+<button data-mode="elements"><svg><use href="#atom"/></svg>元素＋元素</button>
+<button data-mode="compounds"><svg><use href="#flask"/></svg>化合物＋化合物</button>
+<button id="book">圖鑑 <span id="badgeCount"></span></button><button id="challenge">★ 五題挑戰</button></div>
 <article>
 <section id="picker">
-<div class="spread"><div class="row"><span class="step">01</span><h2>選擇元素</h2></div><div class="row"><span class="count" id="count"></span><button id="reset" class="minor">清除</button></div></div>
+<div id="quest" hidden>
+<h2>★ 反應挑戰</h2>
+<div class="score"><div class="spread"><b id="progress"></b><span id="streak"></span><strong id="stars"></strong></div><div id="steps"></div></div>
+<div id="brief"></div><div id="partners"></div><p id="questNote"></p>
+</div><div id="free">
+<div class="spread"><div class="row"><span class="step">01</span><h2 id="pickerTitle">選擇元素</h2></div><div class="row"><span class="count" id="count"></span><button id="reset" class="minor">清除</button></div></div>
 <div id="tabs" class="tabs"></div><div id="grid"></div>
 <p id="hint"><svg><use href="#help"/></svg>左上角是原子序。點已選的卡片可取消選取。</p>
-</section>
+</div></section>
 <section id="lab">
 <div class="spread"><div class="row"><span class="step">02</span><h2>反應模擬</h2></div><button id="speed" class="minor">1× 速度</button></div>
 <div id="stage">
-<canvas aria-label="元素配對與反應過程示意"></canvas>
+<canvas aria-label="物質配對與反應過程示意"></canvas>
 <div class="spread overlay"><div class="row"><span class="light"></span><span id="phase"></span></div><button id="motion" aria-label="暫停動畫"></button></div>
 <div id="caption"></div>
 </div>
 <div id="scenario"></div>
-<div id="quiz"><h3>你預測會發生什麼？</h3>
-<div id="choices"><button><svg><use href="#still"/></svg>無明顯變化</button><button><svg><use href="#flask"/></svg>一般反應</button><button><svg><use href="#burst"/></svg>可能爆炸</button></div></div>
+<div id="quiz"><h3 id="question">你預測會發生什麼？</h3>
+<div id="choices"></div></div>
 <div id="result" aria-live="polite" hidden></div>
 <button id="go" class="primary"></button>
 </section></article>
@@ -101,10 +176,60 @@ const elements=`1 H 氫 n
 74 W 鎢 m
 78 Pt 鉑 m
 79 Au 金 m`.split('\n').map(l=>l.split(' '))
-const bySymbol=Object.fromEntries(elements.map(e=>[e[1],e]))
 const nameOf=s=>bySymbol[s][2]
 const labels=['無明顯變化','一般反應','可能爆炸']
 const key=(a,b)=>[a,b].sort().join('-')
+const compounds=[
+ ['酸','CH₃COOH','醋酸','acid'],['酸','HCl','氯化氫','acid'],
+ ['鹼','NaOH','氫氧化鈉','base'],['鹼','KOH','氫氧化鉀','base'],
+ ['鹽','NaHCO₃','碳酸氫鈉','salt'],['鹽','Na₂CO₃','碳酸鈉','salt'],
+ ['鹽','CaCl₂','氯化鈣','salt'],['鹽','MgCl₂','氯化鎂','salt'],
+ ['鹽','CuCl₂','氯化銅','salt'],['鹽','NaCl','氯化鈉','salt'],
+ ['鹽','KCl','氯化鉀','salt'],['鹽','KNO₃','硝酸鉀','salt']
+]
+const bySymbol=Object.fromEntries([...elements,...compounds].map(e=>[e[1],e]))
+const isSolution=s=>bySymbol[s]?.[3]==='acid'||bySymbol[s]?.[3]==='base'||bySymbol[s]?.[3]==='salt'
+const solutionLabels=['兩者都沒有','只有氣泡','只有沉澱','兩者都有']
+const solutions={},solutionPairs=[]
+// k encodes the two observations independently: 1 = gas, 2 = precipitate.
+function solution(a,b,k,eq,product,why,tone='',scene='常溫下混合兩種水溶液'){
+ solutions[key(a,b)]={a,b,k,eq,product,why,tone,scene,fx:'solution'}
+}
+for(const [acid,anion] of [['HCl','Cl'],['CH₃COOH','CH₃COO']]){
+ const salt=metal=>acid==='HCl'?metal+anion:anion+metal
+ const note=acid==='HCl'?'氯化氫的水溶液就是鹽酸。':'食醋中的酸主要是醋酸。'
+ for(const metal of ['Na','K']){
+  solution(acid,metal+'OH',0,acid+' + '+metal+'OH → '+salt(metal)+' + H₂O','酸鹼中和 · 生成鹽和水',
+   note+'酸和鹼中和生成鹽和水，鹽仍溶於水。即使杯中沒有氣泡或沉澱，酸鹼性也會改變。'+(acid==='CH₃COOH'?'醋酸是弱酸，恰好中和時溶液會略呈鹼性。':'這組強酸和強鹼恰好中和時，溶液接近中性。'),'','兩種水溶液恰好完全反應，不另加指示劑')
+ }
+ solution(acid,'NaHCO₃',1,acid+' + NaHCO₃ → '+salt('Na')+' + H₂O + CO₂↑','二氧化碳氣泡',note+'碳酸氫鈉俗稱小蘇打。碳酸氫根遇到酸會生成水和二氧化碳，氣泡就是逸出的二氧化碳。')
+ solution(acid,'Na₂CO₃',1,'2'+acid+' + Na₂CO₃ → 2'+salt('Na')+' + H₂O + CO₂↑','二氧化碳氣泡','碳酸根先轉成碳酸氫根，再和酸反應生成水與二氧化碳。這就是反應式裡酸前面有 2 的原因。','','水溶液中的酸足以讓碳酸根完全反應')
+}
+for(const [metal,name,tone] of [['Cu','藍色氫氧化銅','#44beff'],['Mg','白色氫氧化鎂','#eef7ff'],['Ca','白色氫氧化鈣','#fffdf5']]){
+ for(const base of ['Na','K']){
+  solution(metal+'Cl₂',base+'OH',2,metal+'Cl₂ + 2'+base+'OH → '+metal+'(OH)₂↓ + 2'+base+'Cl',name+'沉澱',
+   '每個帶兩個單位正電荷的金屬離子與兩個氫氧根離子結合，形成'+name+'。'+(metal==='Ca'?'氫氧化鈣微溶，若溶液很稀，就不一定看得到沉澱。':metal==='Cu'?'藍色固體析出後，水中的銅離子減少，上層溶液逐漸變淡。':'細小固體散射光線，讓原本澄清的溶液變得混濁。'),tone,metal==='Ca'?'常溫下混合，離子濃度足以超過溶解限度':'常溫下混合兩種水溶液')
+ }
+}
+solution('CaCl₂','Na₂CO₃',2,'CaCl₂ + Na₂CO₃ → CaCO₃↓ + 2NaCl','白色碳酸鈣沉澱','鈣離子和碳酸根離子結合成難溶的碳酸鈣。它也是蛋殼和石灰岩的主要成分。鈉離子與氯離子仍留在水中。','#ffffff')
+solution('MgCl₂','Na₂CO₃',2,'MgCl₂ + Na₂CO₃ → MgCO₃↓ + 2NaCl','白色含鎂沉澱','鎂離子與碳酸根形成難溶的白色固體。這裡用碳酸鎂簡化表示，實際沉澱也可能含結晶水或氫氧根。','#edf4ff','常溫下混合兩種水溶液')
+solution('CaCl₂','NaHCO₃',3,'CaCl₂ + 2NaHCO₃ → CaCO₃↓ + 2NaCl + H₂O + CO₂↑','碳酸鈣與二氧化碳','這個情境中，白色碳酸鈣析出，同時有二氧化碳逸出。水中的鈣離子和碳酸氫根也和水垢形成有關。','#f9fdff','含鈣及碳酸氫根的水溶液受熱 · 時間加速')
+solution('CuCl₂','Na₂CO₃',3,'2CuCl₂ + 2Na₂CO₃ + H₂O → Cu₂(OH)₂CO₃↓ + 4NaCl + CO₂↑','藍綠色沉澱與二氧化碳','本題用鹼式碳酸銅代表藍綠色沉澱。水也參與了反應，部分碳酸根轉化為二氧化碳。實際產物會隨環境改變。','#4bdcb6','常溫下混合兩種水溶液，觀察初期變化')
+solution('CuCl₂','NaHCO₃',3,'2CuCl₂ + 4NaHCO₃ → Cu₂(OH)₂CO₃↓ + 4NaCl + H₂O + 3CO₂↑','藍綠色沉澱與二氧化碳','本題以鹼式碳酸銅表示藍綠色固體。碳酸氫根的碳有一部分留在固體裡，其餘轉變成二氧化碳。','#4bdcb6','常溫下混合兩種水溶液，觀察初期變化')
+for(const metal of ['Na','K']){
+ solution('NaHCO₃',metal+'OH',0,'HCO₃⁻ + OH⁻ → CO₃²⁻ + H₂O','碳酸根與水','碳酸氫根把一個氫離子交給氫氧根，變成碳酸根，沒有二氧化碳逸出。這是淨離子反應式，省略了沒有參與反應的離子。')
+}
+solution('MgCl₂','NaHCO₃',0,'','溶液保持澄清','在本題的稀溶液中，鎂離子和碳酸氫根可以共存。濃度和溫度都會影響結果。','','常溫、稀溶液，短時間觀察')
+compounds.forEach(([,a],i)=>compounds.slice(i+1).forEach(([,b])=>{
+ solutionPairs.push([a,b])
+ // Remaining pairs in this fixed set stay in solution under the stated conditions.
+ if(!solutions[key(a,b)]){
+  const copper=[a,b].includes('CuCl₂')
+  solution(a,b,0,'',copper?'澄清的藍色溶液':'溶液保持澄清',
+   '在本題的稀溶液中，溶質仍留在水裡，沒有可見的氣泡或沉澱。'+(copper?'銅離子使溶液帶有藍色。澄清是指沒有懸浮顆粒，不一定無色。':'只憑肉眼沒有看到變化，不能斷定所有粒子都沒改變。'),'','常溫下混合兩種稀水溶液')
+ }
+}))
+
 const catalogue={}
 function add(a,b,scene,eq,product,fx,tone,why){
  catalogue[key(a,b)]={a,b,scene,eq,product,fx,tone,why,k:fx==='wave'?2:1}
@@ -142,6 +267,7 @@ add('W','C','工業合成硬質材料','W + C → WC','碳化鎢','coat','#73798
 const quiet={k:0,fx:'still',scene:'常溫常壓、短時間接觸',eq:'無明顯變化',product:'未觀察到明顯反應'}
 function lookup([a,b]){
  if(!b)return null
+ if(isSolution(a))return solutions[key(a,b)]
  if(catalogue[key(a,b)])return catalogue[key(a,b)]
  if([a,b].some(x=>bySymbol[x][3]==='g'))return {...quiet,why:'這一組包含惰性氣體。它的最外層電子已填滿，通常不容易和其他元素發生化學反應。'}
  if([a,b].every(x=>bySymbol[x][3]==='m'))return {...quiet,why:'兩塊固態金屬短時間接觸，原子移動很慢，通常沒有明顯化學變化。這與高溫製造合金的情況不同。'}
@@ -329,7 +455,8 @@ function react(r,t,u){
  if(gas)molecules(r,t,smooth(p*3))
 }
 let pair=['Mg','O'],guess=-1,done=false,elapsed=0,age=0,last=0,speed=1,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,filter='all',logs=[]
-const picks=[...$('choices').children],duration=4.5
+let picks=[]
+const duration=4.5
 function icon(x){return '<svg><use href="#'+x+'"/></svg>'}
 function controls(){
  $('motion').innerHTML=icon(paused?'play':'pause')
@@ -337,6 +464,90 @@ function controls(){
  $('motion').title=$('motion').getAttribute('aria-label')
  $('speed').textContent=speed+'× 速度'
 }
+// Draw transparent glass, moving liquid surface and separate gas and solid phases.
+function beaker(x,y,w,h,t,blue,r,p){
+ ctx.save();ctx.translate(x,y)
+ let l=-w/2,top=-h*.66,level=top+5
+ const glass=stops(ctx.createLinearGradient(l,0,-l,0),['#edf9ff60','#defbff19','#d2f1ff08','#d4fdff1f','#e6fcff59'])
+ ctx.beginPath();ctx.roundRect(l,-h,w,h,[2,2,13,13]);ctx.fillStyle=glass;ctx.fill()
+ ctx.strokeStyle='#c9e8ffaa';ctx.lineWidth=2;ctx.stroke()
+ ctx.save();ctx.clip()
+ if(blue!==null){
+  const settle=smooth((p-.33)/.67),mix=smooth(p*4)
+  const tint=blue?1-(r?.tone?mix:.35*p):0
+  const liquid=stops(ctx.createLinearGradient(0,top,0,0),['#93d3ed66','#638dc780','#5688cfaa'])
+  ctx.fillStyle=liquid;ctx.fillRect(l,top,w,-top)
+  if(tint){ctx.fillStyle='rgba(0,160,251,'+tint*.78+')';ctx.fillRect(l,top,w,-top)}
+  ctx.beginPath();ctx.ellipse(0,top,w/2,6,0,0,tau);ctx.fillStyle=blue?'#73dcff9a':'#b3e7fc73';ctx.fill()
+  oval(0,top,w/2,6,'#dafeffbc',0,1.3)
+  if(r?.tone){
+   const tone=r.tone
+   ctx.save()
+   ctx.globalAlpha=mix*(1-.85*settle)
+   for(let j=0;j<26;j++)glow((rng(j)-.5)*w,level+(5-level)*rng(j+99)+Math.sin(j+t*3)*6,22,tone)
+   ctx.restore()
+   for(let j=0;j<430;j++){
+    let f=smooth((p-.08-rng(j+22)*.4)*2)
+    let fx=(rng(j+3)-.5)*(w-9)+Math.cos(t*2+j)*4*(1-f)
+    let fy=(level+(1-level)*rng(j+76))*(1-f)+(-4-13*rng(j+12))*f
+    circle(fx,fy,(1+rng(j+50)*2.4)*mix,tone+'cd')
+   }
+  }
+  if(r?.k&1){
+   for(let j=0;j<50;j++){
+    let birth=rng(j+5)*.77,v=(p-birth)*4.1
+    if(v<0||v>1)continue
+    let bx=(rng(j+10)-.5)*(w-33)+Math.sin(7*v+j)*4,by=-12+v*(top+12)
+    let radius=(2+rng(j+24)*4.4)*(.48+v)
+    oval(bx,by,radius,radius,'#deffffcf',0,1.3)
+    circle(bx-radius*.34,by-radius*.4,radius*.25,'#ffffff')
+   }
+  }
+  ctx.fillStyle='#ffffff20';ctx.fillRect(l+6,-h,6,h);ctx.fillRect(-l-12,-h,3,h)
+  for(let j=0;j<7;j++)line(l+1,-21-j*h*.115,l+(j%2?10:18),-21-j*h*.115,'#ebfaffaa',1.4)
+ }
+ ctx.restore()
+ oval(0,-h,w/2+3,6,'#d5f3ffdd',0,2)
+ oval(0,-h,w/2-3,3,'#ecfaff55')
+ ctx.restore()
+}
+function drawSolutions(r,u){
+ const t=done?u*duration:age
+ if(!done||u<.21){
+  let z=done?smooth(u/.21):0
+  ctx.save();ctx.globalAlpha=1-z
+  for(let i=0;i<2;i++){
+   let s=pair[i],x=270+(i?1:-1)*(111-76*z),y=206+Math.sin(t*1.8+i*3)*2
+   if(s)glow(x,151,103,s==='CuCl₂'?'#177dd8':'#3862a2')
+   beaker(x,y,114,134,t,s?s==='CuCl₂':null,null,0)
+   textAt(s||'?',x,y-43,s?.length>6?18:22,'#ffffff')
+  }
+  textAt('+',270,133,30,'#c4d7fc')
+  ctx.restore()
+ }else{
+  let p=clamp((u-.21)/.79)
+  glow(270,148,134,r.tone||'#4078d0')
+  beaker(270,212,155,157,t,pair.includes('CuCl₂'),r,p)
+  if(r.k&1){
+   for(let i=0;i<9;i++){
+    let q=(p*2.1+rng(i))%1
+    ctx.save();ctx.globalAlpha=Math.sin(pi*q)*smooth(p*4)
+    let x=270+(rng(i+80)-.5)*123,y=101-53*q
+    if(i%3)circle(x,y,1.9,'#bceafb')
+    else textAt('CO₂',x,y,14,'#d5faff')
+    ctx.restore()
+   }
+  }
+  if(r.k===0&&r.eq){
+   ctx.save();ctx.globalAlpha=smooth(p*2)
+   textAt('酸鹼性改變',398,138,15,'#e0ecff')
+   line(365,155,431,155,'#bddbff',2)
+   circle(365+p*66,155,6,'#70e2d1')
+   ctx.restore()
+  }
+ }
+}
+
 function draw(){
  if(!canvas.clientWidth||!canvas.clientHeight)return
  const r=lookup(pair),u=clamp(elapsed/duration)
@@ -345,15 +556,17 @@ function draw(){
  ctx.save()
  let ratio=canvas.clientWidth/canvas.clientHeight*280/540
  ctx.translate(270,140);ctx.scale(Math.min(1,1/ratio),Math.min(1,ratio));ctx.translate(-270,-140)
- if(done)react(r,u*duration,u)
+ if(inSolution())drawSolutions(r,u)
+ else if(done)react(r,u*duration,u)
  else ready(age)
  ctx.restore()
  $('motion').hidden=done&&u>=1
  let stage=done?(u>=1?'觀察結果':paused?'已暫停':'反應模擬中'):pair.length<2?'等待選擇':r?'等待預測':'未收錄'
  if(done&&u<1&&r.k===0&&!paused)stage='觀察中'
- if(done&&u>=.16&&r.k!==0)stage+=' · '+({wave:'壓力波與冷凝',gas:'分子示意',blue:'藍焰與分子示意',ember:'紅熱與分子示意',coat:'時間加速',cool:'時間加速',film:'薄膜放大',glow:'放熱',flare:'亮度已調低',spark:'火星軌跡'}[r.fx])
+ if(inSolution()&&done&&u>=.21&&(r.k&2))stage+=' · 沉降加速'
+ if(!inSolution()&&done&&u>=.16&&r.k!==0)stage+=' · '+({wave:'壓力波與冷凝',gas:'分子示意',blue:'藍焰與分子示意',ember:'紅熱與分子示意',coat:'時間加速',cool:'時間加速',film:'薄膜放大',glow:'放熱',flare:'亮度已調低',spark:'火星軌跡'}[r.fx])
  if($('phase').textContent!==stage)$('phase').textContent=stage
- let label=done&&u>.16?r.product:[0,1].map(i=>pair[i]?nameOf(pair[i])+' '+pair[i]:'？').join('　＋　')
+ let label=done&&u>.21?r.product:[0,1].map(i=>pair[i]?nameOf(pair[i])+(inSolution()?'':' '+pair[i]):'？').join('　＋　')
  if($('caption').textContent!==label)$('caption').textContent=label
 }
 new ResizeObserver(()=>{
@@ -375,26 +588,31 @@ function displayCards(){
  for(let b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.type===filter)
 }
 function refresh(){
+ $('stage').querySelectorAll('.star').forEach(star=>star.remove())
  guess=-1;done=false;elapsed=0;displayCards()
  let r=lookup(pair)
+ $('go').hidden=false
  $('count').textContent=pair.length+' / 2'
  $('reset').disabled=!pair.length
  $('quiz').hidden=pair.length===2&&!r
  $('result').hidden=true;$('result').innerHTML=''
- $('scenario').innerHTML='<b>實驗情境</b>'+(r?r.scene:pair.length===2?'尚未收錄這組元素的反應資料，請換一組試試。':'請選出兩種不同的元素。')
+ $('scenario').innerHTML='<b>實驗情境</b>'+(r?r.scene:pair.length===2?'尚未收錄這組元素的反應資料，請換一組試試。':'請選出兩種不同的'+modes[mode][0]+'。')
  picks.forEach(b=>{b.disabled=!r;b.setAttribute('aria-pressed',false)})
  $('go').disabled=!!r||pair.length<2
- $('go').innerHTML=r?icon('play')+'開始模擬':pair.length===2?icon('shuffle')+'換一組練習':'請選擇兩種元素'
+ $('go').innerHTML=r?icon('play')+'開始模擬':pair.length===2?icon('shuffle')+'換一組練習':'請選擇兩種'+modes[mode][0]
  draw()
 }
 function moveTo(id){if(innerWidth<=900)$(id).scrollIntoView({behavior:paused?'instant':'smooth',block:'start'})}
-for(let [type,label] of Object.entries({all:'全部 30',m:'金屬',n:'非金屬',s:'類金屬',g:'惰性氣體'})){
+function buildCards(){
+ $('tabs').replaceChildren();$('grid').replaceChildren()
+ const categories=inSolution()?{all:'全部 12',acid:'酸',base:'鹼',salt:'鹽'}:{all:'全部 30',m:'金屬',n:'非金屬',s:'類金屬',g:'惰性氣體'}
+for(let [type,label] of Object.entries(categories)){
  let b=document.createElement('button');b.dataset.type=type;b.innerHTML=(type==='all'?'':'<span class="dot '+type+'"></span>')+label
  b.onclick=()=>{filter=type;displayCards()};$('tabs').append(b)
 }
-for(let [num,s,name,type] of elements){
+for(let [num,s,name,type] of (inSolution()?compounds:elements)){
  let b=document.createElement('button');b.className=type;b.dataset.s=s;b.innerHTML='<small>'+num+'</small><b>'+s+'</b>'+name
- b.setAttribute('aria-label',name+' '+s+'，原子序 '+num)
+ b.setAttribute('aria-label',name+' '+s+(inSolution()?'，'+num+'類':'，原子序 '+num))
  b.onclick=()=>{
   if(done)pair=[]
   if(pair.includes(s))pair=pair.filter(x=>x!==s)
@@ -402,33 +620,236 @@ for(let [num,s,name,type] of elements){
   refresh()
  };$('grid').append(b)
 }
+}
 $('reset').onclick=()=>{pair=[];filter='all';refresh()}
 let allPairs=[]
 elements.forEach(([,a],i)=>elements.slice(i+1).forEach(([,b])=>{if(lookup([a,b]))allPairs.push([a,b])}))
 function choose(p){pair=p.slice();filter='all';refresh();moveTo('lab')}
 function random(){
- const options=(Math.random()<.72?allPairs.filter(p=>lookup(p).k):allPairs.filter(p=>!lookup(p).k)).filter(p=>key(...p)!==key(...pair))
+ const pool=tasksForMode()
+ const options=(Math.random()<.72?pool.filter(p=>lookup(p).k||isSolution(p[0])&&lookup(p).eq):pool.filter(p=>!lookup(p).k)).filter(p=>key(...p)!==key(...pair))
  choose(options[Math.floor(Math.random()*options.length)])
 }
 $('random').onclick=random
-picks.forEach((b,i)=>b.onclick=()=>{guess=i;picks.forEach((c,j)=>c.setAttribute('aria-pressed',i===j));$('go').disabled=false})
 $('go').onclick=()=>{
+ if(done&&game){
+  if(game.at+1===game.tasks.length)return finish()
+  game.at++;return nextTask()
+ }
  if(done||!lookup(pair))return random()
  if(guess<0)return
- let r=lookup(pair),ok=guess===r.k
- logs.unshift({p:pair.slice(),guess,ok})
+ const r=lookup(pair),choices=choicesFor(pair)
+ submit(guess===r.k,choices[guess],choices[r.k])
+}
+function submit(ok,predicted,answer){
+ const r=lookup(pair),hasEq=inSolution()?!!r.eq:!!r.k
+ logs.unshift({p:pair.slice(),predicted,answer,ok,task:currentTask()})
  done=true;elapsed=paused?duration:0
+ if(game)reward(ok)
  $('quiz').hidden=true;$('result').hidden=false
- $('result').innerHTML='<div class="spread"><b class="'+(ok?'ok':'wrong')+'">'+(ok?'答對了！':'再想想，你選了「'+labels[guess]+'」')+'</b><button id="replay">'+icon('clock')+'重播</button></div><h3>'+labels[r.k]+'</h3>'+(r.k?'<strong>'+r.eq+'</strong>':'')+'<p>'+r.why+'</p>'
+ if(currentTask()?.target)$('scenario').innerHTML='<b>正確配對</b>'+pair.map(nameOf).join(' ＋ ')+' · '+r.scene
+ const eq=hasEq?'<strong class="'+(inSolution()?'equation':'')+'">'+r.eq+'</strong>':''
+ const symbols=[r.eq.includes('↑')?'↑ 代表氣體逸出':'',r.eq.includes('↓')?'↓ 代表沉澱生成':''].filter(Boolean).join('　')
+ $('result').innerHTML='<div class="spread"><b class="'+(ok?'ok':'wrong')+'">'+(ok?(game?'★ 答對了！獲得一顆星':'答對了！'):'再想想，你選了「'+predicted+'」')+'</b><button id="replay">'+icon('clock')+'重播</button></div><h3>'+(currentTask()?.target?'正確搭檔是'+answer:answer)+'</h3>'+eq+(symbols?'<p>'+symbols+'</p>':'')+'<p>'+r.why+'</p>'
+ if(ok)unlock(r)
  $('replay').onclick=()=>{paused=false;elapsed=0;controls();draw();moveTo('lab')}
- $('go').innerHTML=icon('shuffle')+'下一題'
+ $('go').hidden=false;$('go').disabled=false
+ $('go').innerHTML=game?(game.at===game.tasks.length-1?'查看成績 ★':'下一題 →'):icon('shuffle')+'下一題'
  draw();moveTo('lab')
 }
 function modal(title,html){$('heading').textContent=title;$('content').innerHTML=html;$('dialog').showModal();$('dialog').scrollTop=0}
-$('guide').onclick=()=>modal('使用說明','<h3>1　選擇兩種元素</h3><p>第一題已選好鎂和氧。點「清除」可重新選擇，選第三張卡會替換最早選的元素。切換分類時會保留選擇。</p><h3>2　依情境預測</h3><p>「無明顯變化」指在指定時間內看不出明顯反應。「一般反應」指形成新物質且本題沒有爆炸現象。「可能爆炸」是快速反應的特殊情境，也會形成新物質。</p><h3>3　觀察並比較</h3><p>按「開始模擬」，用右上方的速度鍵切換慢速、快速和原速。可暫停或重播。無色氣體用小球示意，藍色代表氮、淺藍代表氫、綠色代表氧、灰色代表碳、黃色代表硫。</p><h3>模型範圍</h3><p>30 種元素共有 435 種不同配對，目前有 '+allPairs.length+' 組練習，包含 30 組反應式。未收錄的配對不計分。動畫呈現一種代表性情境，實際結果會受環境影響。切勿模仿。</p>')
+$('guide').onclick=()=>modal('使用說明','<h3>1　選擇模式</h3><p>元素模式預設鎂和氧。化合物模式預設醋酸和碳酸氫鈉，12 種化合物的 66 組配對都能練習。點「清除」可重新選擇，選第三張卡會替換最早選的元素。切換分類時會保留選擇。</p><h3>2　依情境預測</h3><p>化合物模式中，觀察兩種水溶液會不會出現氣泡或沉澱。沉澱是溶液中生成的難溶固體。有些反應，例如酸鹼中和，不會產生氣泡或沉澱。</p><h3>五題挑戰</h3><p>每輪有三題預測與兩題神祕搭檔。神祕搭檔題請直接點選符合線索的卡片。答對能集星，結算時可以重練錯題。切換模式或從紀錄重練會退出這一輪。</p><h3>元素模式</h3><p>「無明顯變化」指在指定時間內看不出明顯反應。「一般反應」指形成新物質且本題沒有爆炸現象。「可能爆炸」是快速反應的特殊情境，也會形成新物質。</p><h3>3　觀察並比較</h3><p>按「開始模擬」，用右上方的速度鍵切換慢速、快速和原速。可暫停或重播。無色氣體用小球示意，藍色代表氮、淺藍代表氫、綠色代表氧、灰色代表碳、黃色代表硫。</p><h3>模型範圍</h3><p>30 種元素共有 435 種不同配對，目前有 '+allPairs.length+' 組練習，包含 30 組反應式。未收錄的配對不計分。動畫呈現一種代表性情境，實際結果會受環境影響。切勿模仿。</p>')
 $('historyBtn').onclick=()=>{
- modal('實驗紀錄','<p>答對 '+logs.filter(l=>l.ok).length+' / '+logs.length+' 題。紀錄只保留到重新整理前。</p>'+logs.map(({p,guess,ok},i)=>{let r=lookup(p);return '<div class="record"><div class="spread"><b class="'+(ok?'ok':'wrong')+'">'+(ok?'✓ ':'✗ ')+p.map(nameOf).join(' ＋ ')+'</b><button data-i="'+i+'">再練一次</button></div><p>'+r.scene+'<br>預測為「'+labels[guess]+'」，答案為「'+labels[r.k]+'」'+(r.k?'<br>'+r.eq:'')+'</p></div>'}).join(''))
- $('content').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('dialog').close();choose(logs[b.dataset.i].p)})
+ modal('實驗紀錄','<p>答對 '+logs.filter(l=>l.ok).length+' / '+logs.length+' 題。紀錄只保留到重新整理前。</p>'+logs.map(({p,predicted,answer,ok,task},i)=>{
+  let r=lookup(p),eq=isSolution(p[0])?r.eq:r.k?r.eq:''
+  return '<div class="record"><div class="spread"><b class="'+(ok?'ok':'wrong')+'">'+(ok?'✓ ':'✗ ')+p.map(nameOf).join(' ＋ ')+'</b><button data-i="'+i+'">再練一次</button></div><p>'+(task?.target||r.scene)+'<br>選了「'+predicted+'」，答案為「'+answer+'」'+(eq?'<br>'+eq:'')+'</p></div>'
+ }).join(''))
+ $('content').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  $('dialog').close()
+  const {p,task}=logs[b.dataset.i],next=isSolution(p[0])?'compounds':'elements'
+  history.replaceState(null,'','#'+next);setMode(next,p)
+  if(task?.target)begin([task]);else moveTo('lab')
+ })
 }
-controls();refresh();requestAnimationFrame(frame)
+const modes={elements:['元素',['Mg','O']],compounds:['化合物',['CH₃COOH','NaHCO₃']]}
+let mode='elements',game=null
+const inSolution=()=>mode==='compounds'
+const choicesFor=p=>isSolution(p[0])?solutionLabels:labels
+const currentTask=()=>game?.tasks[game.at]
+const tasksForMode=()=>inSolution()?solutionPairs:allPairs
+const pick=list=>list[Math.floor(Math.random()*list.length)]
+function shuffled(list){
+ const copy=list.slice()
+ for(let i=copy.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]]
+ }
+ return copy
+}
+// Each partner question has one correct choice among the three shown.
+const mystery={
+ elements:[
+  ['O','Cu','哪一種元素受熱氧化後表面會變黑？',['Al','Mg']],
+  ['O','S','哪一種元素燃燒時可見藍色火焰？',['Fe','Mg']],
+  ['O','Zn','哪一種元素的氧化物受熱呈黃色、冷卻變白？',['Cu','Mg']],
+  ['N','Ti','找出能生成金色氮化物的元素。',['Si','Al']],
+  ['O','Fe','哪一種元素燃燒時會飛出橙色火星，形成四氧化三鐵？',['Mg','S']]
+ ],
+ compounds:[
+  ['NaHCO₃','CH₃COOH','找出能讓小蘇打溶液冒氣泡、又不形成沉澱的搭檔。',['NaCl','KNO₃']],
+  ['Na₂CO₃','CaCl₂','哪一種水溶液能讓碳酸鈉溶液產生白色沉澱？',['HCl','KCl']],
+  ['NaOH','CuCl₂','哪一種水溶液會與氫氧化鈉形成藍色沉澱？',['MgCl₂','KCl']],
+  ['HCl','KOH','哪一種鹼和鹽酸中和後，會生成氯化鉀和水？',['NaOH','NaHCO₃']],
+  ['KOH','MgCl₂','哪一種水溶液能與氫氧化鉀形成白色沉澱？',['CuCl₂','NaCl']]
+ ]
+}
+function begin(retry){
+ let tasks=retry
+ if(!tasks){
+  const [one,two]=shuffled(mystery[mode]).map(([a,b,target,others])=>({p:[a,b],target,options:shuffled([b,...others])}))
+  const used=new Set([one,two].map(x=>key(...x.p)))
+  function question(test){
+   const p=pick(tasksForMode().filter(p=>!used.has(key(...p))&&test(lookup(p))))
+   used.add(key(...p));return {p:shuffled(p)}
+  }
+  let q1=question(r=>r.k===1),q2=question(r=>r.k===0),q3=question(r=>inSolution()?r.k>=2:r.k>0&&r.fx!=='coat')
+  const [a,b,c]=shuffled([q1,q2,q3])
+  tasks=[a,one,b,two,c]
+ }
+ game={tasks,at:0,results:[],streak:0,best:0}
+ $('free').hidden=true;$('quest').hidden=false
+ $('random').hidden=true;$('challenge').textContent='退出挑戰'
+ $('intro').textContent='預測反應、找出神祕搭檔。答對一題，收集一顆星！'
+ nextTask()
+}
+function score(){
+ const correct=game.results.filter(Boolean).length
+ $('progress').textContent='第 '+(game.at+1)+' / '+game.tasks.length+' 題'
+ $('stars').textContent='★ '+correct
+ $('streak').textContent='連擊 × '+game.streak
+ $('steps').innerHTML=game.tasks.map((_,i)=>'<span class="'+(i<game.results.length?(game.results[i]?'won':'lost'):i===game.at?'current':'')+'"></span>').join('')
+}
+function nextTask(){
+ const task=currentTask()
+ score()
+ $('brief').innerHTML=task.target?'<h3>神祕搭檔 · '+nameOf(task.p[0])+' ＋ ？</h3><p>'+task.target+'</p>':'<h3>預測反應 · '+task.p.map(nameOf).join(' ＋ ')+'</h3><p>看右側或下方的實驗情境，選出你的預測，再按「開始模擬」。</p>'
+ $('partners').replaceChildren()
+ $('questNote').textContent=task.target?'選一張卡片，立即揭曉正確配對。':'答錯的題目可以在結算後再練習。'
+ pair=task.target?[task.p[0]]:task.p.slice()
+ refresh()
+ if(task.target){
+  $('quiz').hidden=true;$('go').hidden=true
+  $('scenario').innerHTML='<b>任務</b>從三個選項找出符合線索的搭檔。'
+  task.options.forEach(s=>{
+   const b=document.createElement('button')
+   b.innerHTML='<b>'+s+'</b>'+nameOf(s)
+   b.onclick=()=>{
+    const ok=s===task.p[1]
+    ;[...$('partners').children].forEach((el,i)=>{
+      el.disabled=true
+      if(task.options[i]===task.p[1])el.className='answer'
+      else if(el===b)el.className='miss'
+    })
+    pair=task.p.slice()
+    $('questNote').textContent='正確搭檔是 '+nameOf(pair[1])+'，動畫顯示正確配對。'
+    submit(ok,nameOf(s),nameOf(pair[1]))
+   }
+   $('partners').append(b)
+  })
+ }
+ if(innerWidth<=900)$('picker').scrollIntoView({block:'start'})
+}
+function reward(ok){
+ game.streak=ok?game.streak+1:0;game.best=Math.max(game.best,game.streak)
+ game.results.push(ok);score()
+ if(!ok||paused||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+ for(let i=0;i<17;i++){
+  const star=document.createElement('i');star.className='star';star.textContent='✦'
+  $('stage').append(star)
+  const dx=(rng(i)-.5)*canvas.clientWidth,dy=40+rng(i+7)*110
+  star.animate([{transform:'scale(.1)'},{offset:.5,transform:'translate('+dx*.7+'px,-'+dy+'px) scale(1.3)'},{transform:'translate('+dx+'px,95px) rotate(220deg)',opacity:0}],850+200*rng(i+1)).onfinish=()=>star.remove()
+ }
+}
+function finish(){
+ const missed=game.tasks.filter((_,i)=>!game.results[i])
+ const n=game.tasks.length,ok=n-missed.length
+ const title=ok===n?'全對！反應達人':ok>=n/2?'觀察高手':'探索新手'
+ modal('挑戰完成','<div class="reward"><strong>'+'★'.repeat(ok)+'☆'.repeat(n-ok)+'</strong><b>'+title+'</b><p>答對 '+ok+' / '+n+' 題　最高連擊 '+game.best+'</p></div>'+
+ (missed.length?'<p>再看一次這些配對</p>'+missed.map(q=>'<p>'+q.p.map(nameOf).join(' ＋ ')+' → '+lookup(q.p).product+'</p>').join('')+'<button class="primary" id="retry">重練 '+missed.length+' 道錯題</button>':'')+
+ '<button class="alt" id="again">再挑戰五題</button><button class="alt" id="back">回到自由配對</button>')
+ if(missed.length)$('retry').onclick=()=>{$('dialog').close();begin(missed)}
+ $('again').onclick=()=>{$('dialog').close();begin()}
+ $('back').onclick=()=>{$('dialog').close();setMode(mode)}
+}
+$('challenge').onclick=()=>game?setMode(mode):begin()
+function setMode(next,p){
+ mode=next;game=null;filter='all'
+ const solution=inSolution(),noun=modes[mode][0]
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode))
+ $('free').hidden=false;$('quest').hidden=true;$('challenge').textContent='★ 五題挑戰';$('random').hidden=false
+ $('intro').textContent=solution?'選兩種化合物，預測它們的水溶液混合時會有什麼現象。':'選兩種元素，讀一讀實驗情境，預測它們相遇時的變化。'
+ $('pickerTitle').textContent='選擇'+noun
+ $('question').textContent=solution?'會出現氣泡或沉澱嗎？':'你預測會發生什麼？'
+ $('hint').innerHTML=icon('help')+(solution?'每張卡代表一種水溶液。HCl 水溶液是鹽酸，NaHCO₃ 是小蘇打。':'左上角是原子序。點已選的卡片可取消選取。')
+ $('grid').classList.toggle('solutions',solution)
+ $('choices').classList.toggle('four',solution)
+ $('choices').replaceChildren()
+ const options=solution?solutionLabels:labels
+ picks=options.map((label,i)=>{
+  const b=document.createElement('button')
+  b.innerHTML=(solution?'':icon(['still','flask','burst'][i]))+label
+  b.onclick=()=>{guess=i;picks.forEach((c,j)=>c.setAttribute('aria-pressed',i===j));$('go').disabled=false}
+  $('choices').append(b);return b
+ })
+ pair=(p||modes[mode][1]).slice()
+ buildCards();refresh()
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+ if(mode===b.dataset.mode)return
+ location.hash=b.dataset.mode
+})
+function fromHash(){setMode(location.hash==='#compounds'?'compounds':'elements')}
+addEventListener('hashchange',fromHash)
+
+const badges=[
+ ['🔥','火光觀察員','元素 · 找出燃燒時會發出白光、火星或藍焰的反應。',r=>['flare','spark','blue'].includes(r.fx)],
+ ['🛡️','金屬守護者','元素 · 找出在空氣中會形成保護膜的金屬。',r=>r.fx==='film'],
+ ['🎨','變色魔術師','元素 · 觀察金屬氧化後的顏色。',r=>['coat','cool'].includes(r.fx)],
+ ['⚡','大氣探索者','元素 · 看看閃電能讓空氣中的哪兩種氣體反應。',r=>r.fx==='gas'&&r.b==='O'],
+ ['🫧','氣泡追蹤員','化合物 · 找出只冒氣泡、不形成沉澱的配對。',r=>r.fx==='solution'&&r.k===1],
+ ['❄️','沉澱收藏家','化合物 · 找出會產生沉澱、沒有氣泡的配對。',r=>r.fx==='solution'&&r.k===2],
+ ['🔍','雙重發現','化合物 · 同時觀察到沉澱和氣泡。',r=>r.fx==='solution'&&r.k===3],
+ ['💧','中和專家','化合物 · 試著配對一種酸和一種鹼。',r=>r.fx==='solution'&&r.product.startsWith('酸鹼中和')]
+]
+const savedKey='chemlab.collection.v1'
+let earned=new Set()
+try{
+ const ids=JSON.parse(localStorage.getItem(savedKey)||'[]')
+ if(Array.isArray(ids))earned=new Set(ids.filter(i=>Number.isInteger(i)&&badges[i]))
+}catch{}
+function badgeCount(){
+ $('badgeCount').textContent=earned.size+'/'+badges.length
+}
+function unlock(r){
+ const i=badges.findIndex(b=>b[3](r))
+ if(i<0||earned.has(i))return
+ earned.add(i)
+ try{localStorage.setItem(savedKey,JSON.stringify([...earned]))}catch{}
+ badgeCount()
+ const prize=document.createElement('button')
+ prize.className='prize'
+ prize.textContent=badges[i][0]+'　新徽章解鎖！'+badges[i][1]+' ›'
+ prize.onclick=openBook
+ $('result').append(prize)
+}
+function openBook(){
+ const cards=badges.map(([symbol,title,hint],i)=>{
+  const got=earned.has(i)
+  return '<div class="badge '+(got?'got':'')+'"><div><span>'+(got?symbol:'◇')+'</span> <b>'+title+'</b></div><p>'+hint+'</p><small>'+(got?'✓ 已收藏':'待解鎖')+'</small></div>'
+ }).join('')
+ modal('反應圖鑑　'+earned.size+' / '+badges.length,'<p>'+(earned.size===badges.length?'全數解鎖！你已經是反應收藏大師。':'在自由配對或五題挑戰中答對指定反應，就能收藏徽章。')+'進度儲存在此瀏覽器，若停用儲存功能則只保留到重新整理前。</p><div class="book">'+cards+'</div>')
+}
+$('book').onclick=openBook
+badgeCount()
+
+controls();fromHash();requestAnimationFrame(frame)
 </script></body></html>
