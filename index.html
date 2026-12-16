@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>元素實驗室 · ChemLab</title>
+<meta name="description" content="自由配對 30 種元素，預測反應、觀察模擬動畫，從化學式讀懂生活中的化學。">
+<style>
+*{box-sizing:border-box}
+:root{font-family:Arial,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#162343;background:#f3f6fb;--violet:#5945dc;--muted:#596886;--line:#e1e6f0}
+body{margin:0}button,input,select{font:inherit}button,select{cursor:pointer}button{color:inherit;background:none;border:none;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:11px;padding:9px 12px;transition:background .16s,transform .16s}button:hover:not(:disabled){background:#ebeafa}button:active:not(:disabled){transform:scale(.97)}button:disabled{cursor:default;opacity:.5}:focus-visible{outline:3px solid #fb9743;outline-offset:2px}
+svg{width:20px;height:20px;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8;fill:none;vertical-align:middle}
+header{background:white;border-bottom:1px solid var(--line)}main,nav{width:min(1200px,94%);margin:auto}
+nav,.row,.spread,.title,.tabs{display:flex;align-items:center;gap:10px}nav,.spread,.title{justify-content:space-between}nav{height:70px;font-size:14px}nav b{font-size:24px;letter-spacing:-1px}nav b span{color:var(--violet)}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(145deg,#8873ff,#4932ca);color:white;padding:6px;box-shadow:0 4px 10px #5945dc29}.divider{height:18px;width:1px;background:var(--line)}
+h1,h2,h3,p{margin:0}h1{font-size:34px;letter-spacing:1px}h2{font-size:20px}p{line-height:1.65;color:var(--muted)}.title{padding:27px 0 23px}.title p{font-size:15px;margin-top:4px}.shuffle{color:var(--violet);border:1px solid #d3ccff;background:#efedff;padding:11px 17px;font-size:15px}
+article{display:grid;grid-template-columns:1fr 1.08fr;align-items:start;gap:22px}section,dialog{background:white;box-shadow:0 5px 18px #223d7507;border:1px solid var(--line);border-radius:22px;padding:23px;min-width:0}section>.spread{height:35px;margin-bottom:16px}
+.step{color:var(--violet);background:#eeebff;border-radius:9px;font-size:15px;font-weight:bold;padding:6px 9px}.minor{font-size:14px;color:var(--muted);padding:7px}.count{font: bold 14px Arial;color:var(--violet)}.tabs{gap:5px;margin-bottom:15px;flex-wrap:wrap}.tabs button{color:#53617d;padding:8px 11px;font-size:14px;border-radius:20px}.tabs button[aria-pressed=true]{color:white;background:#253453}.dot{background:var(--c);border-radius:50%;display:inline-block;width:8px;height:8px}
+#grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-content:start}
+.m{--bg:#e5efff;--ink:#2157a5;--c:#5389ed}.n{--bg:#d9f6ef;--ink:#087365;--c:#12b499}.s{--bg:#fff0d9;--ink:#955311;--c:#eea33f}.g{--bg:#f0e8ff;--ink:#7145ae;--c:#9867e7}
+#grid button{background:var(--bg);color:var(--ink);position:relative;display:flex;flex-direction:column;gap:1px;height:76px;border-radius:12px;padding:10px 0 1px;font-size:14px;font-weight:600}
+#grid b{font:bold 25px/1.1 Arial}#grid small{position:absolute;top:5px;left:7px;font:11px Arial}#grid button:hover{box-shadow:inset 0 0 0 1px var(--c);transform:translateY(-2px)}#grid button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}#grid button[aria-pressed=true]:after{content:'✓';position:absolute;top:4px;right:4px;background:var(--ink);color:white;border-radius:50%;width:16px;font:bold 11px/16px Arial}
+#hint{font-size:13px;margin-top:17px}#hint svg{width:16px;margin-right:5px}
+#stage{isolation:isolate;background:#101831;color:white;border-radius:16px;position:relative;height:288px;overflow:hidden}
+canvas{width:100%;height:100%;display:block}.overlay{position:absolute;inset:13px 15px auto;font-size:13px;color:#e6eaff;pointer-events:none}.light{width:7px;height:7px;border-radius:50%;background:#61e7c7;box-shadow:0 0 9px #62f7ce}.overlay button{pointer-events:auto;color:white;padding:6px;background:#ffffff15}.overlay button:hover:not(:disabled){background:#ffffff35}
+#caption{position:absolute;bottom:15px;width:100%;text-align:center;font-size:16px;letter-spacing:1px;color:#eef3ff;text-shadow:0 2px 4px #000}#caption b{font-size:21px;letter-spacing:0}
+#scenario{background:#f5f6fc;border-radius:11px;padding:10px 13px;font-size:14px;line-height:1.55;margin:13px 0 19px;color:#384460}#scenario b{color:var(--violet);margin-right:10px}h3{font-size:17px}#choices{display:flex;gap:7px;margin:12px 0 15px}#choices button{border:1px solid #d7ddec;font-size:15px;flex:1;padding:13px 2px;gap:5px}#choices button[aria-pressed=true]{color:var(--violet);background:#f1efff;border-color:var(--violet);box-shadow:inset 0 0 0 1px var(--violet)}
+.primary,.primary:hover:not(:disabled){background:linear-gradient(110deg,#6753ed,#5039cf);color:white;width:100%;padding:14px;font-size:16px;box-shadow:0 5px 10px #5138d222}.primary:hover{filter:brightness(1.1)}.primary:disabled{opacity:.72}#result{margin-bottom:15px}#result p{font-size:15px;margin-top:7px}#result strong{font-size:19px;display:block;margin-top:8px;color:#4432aa}#result button{color:var(--violet)}.ok{color:#05765f}.wrong{color:#ab4e0f}footer{text-align:center;font-size:13px;color:var(--muted);padding:22px 0;line-height:1.8}
+dialog{width:min(94%,510px);color:inherit;max-height:82vh}dialog::backdrop{background:#15234b70}dialog p{font-size:15px;margin-top:10px}dialog h3{margin-top:18px}.record{padding:13px 0;border-top:1px solid var(--line);margin-top:10px}.record button{color:var(--violet)}[hidden]{display:none!important}
+@media(min-width:901px){#grid{min-height:412px}}
+@media(max-width:1100px){section{padding:17px}.tabs button{padding:7px;font-size:13px}#choices button{font-size:14px}#grid{gap:6px}article{gap:15px}}
+@media(max-width:900px){main,nav{max-width:640px}article{display:block}section{margin-bottom:15px}#grid button{height:58px;font-size:12px;padding-top:9px}#grid b{font-size:21px}.title{padding:18px 0}h1{font-size:27px}.title p{font-size:13px}section>.spread{margin-bottom:8px}#hint{margin-top:10px}footer{padding-top:0}}
+@media(max-width:550px){nav{height:56px}nav b{font-size:20px}.logo{width:33px;height:33px}.row{gap:6px}nav button{padding:6px;font-size:13px;gap:4px}.title{flex-wrap:wrap;position:relative}.shuffle{position:absolute;right:0;top:15px;padding:7px 9px;font-size:13px}.title p{margin-top:9px}h2{font-size:17px}section{padding:12px;border-radius:17px}#grid{gap:5px}#grid button{height:54px;padding-top:11px;border-radius:9px}#grid b{font-size:18px}#grid small{font-size:9px;left:4px;top:3px}#grid button[aria-pressed=true]:after{width:12px;font-size:9px;line-height:12px}#stage{height:220px}#choices button{font-size:13px}#choices svg{display:none}.tabs{gap:1px;margin-bottom:9px}.tabs button{gap:4px;padding:6px;font-size:12px}#hint{font-size:12px}#caption{font-size:14px}.overlay{font-size:12px}#scenario{margin:9px 0 12px}#stage{scroll-margin-top:10px}#lab{scroll-margin-top:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="atom" viewBox="0 0 32 32"><circle cx="16" cy="16" r="2" fill="currentColor"/><ellipse cx="16" cy="16" rx="15" ry="6" transform="rotate(45 16 16)"/><ellipse cx="16" cy="16" rx="15" ry="6" transform="rotate(-45 16 16)"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l3 2"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2.3Q12 12 12 14M12 17h.01"/></symbol>
+<symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2q3 0 6 5l2 3q2 4 5 4h3l-3 3m0-6 3 3M3 18h2q2 0 4-3m5-7q1-2 4-2h3l-3-3m0 6 3-3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m7 4 13 8-13 8Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+<symbol id="still" viewBox="0 0 24 24"><path d="M3 9h18M3 15h18"/></symbol>
+<symbol id="flask" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7l-6 9q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></symbol>
+<symbol id="burst" viewBox="0 0 24 24"><path d="m12 1 2 7 6-4-3 7 6 2-7 2 2 6-6-4-6 4 2-6-7-2 6-2-3-7 6 4Z"/></symbol>
+</svg>
+<header><nav><div class="row"><svg class="logo"><use href="#atom"/></svg><b>Chem<span>Lab</span></b></div><div class="row"><button id="historyBtn"><svg><use href="#clock"/></svg>實驗紀錄</button><span class="divider"></span><button id="guide"><svg><use href="#help"/></svg>使用說明</button></div></nav></header>
+<main>
+<div class="title"><div><h1>元素實驗室</h1><p>選兩種元素，讀一讀實驗情境，預測它們相遇時的變化。</p></div><button id="random" class="shuffle"><svg><use href="#shuffle"/></svg>隨機配對</button></div>
+<article>
+<section id="picker">
+<div class="spread"><div class="row"><span class="step">01</span><h2>選擇元素</h2></div><div class="row"><span class="count" id="count"></span><button id="reset" class="minor">清除</button></div></div>
+<div id="tabs" class="tabs"></div><div id="grid"></div>
+<p id="hint"><svg><use href="#help"/></svg>左上角是原子序。點已選的卡片可取消選取。</p>
+</section>
+<section id="lab">
+<div class="spread"><div class="row"><span class="step">02</span><h2>反應模擬</h2></div><button id="speed" class="minor">1× 速度</button></div>
+<div id="stage">
+<canvas aria-label="元素配對與反應過程示意"></canvas>
+<div class="spread overlay"><div class="row"><span class="light"></span><span id="phase"></span></div><button id="motion" aria-label="暫停動畫"></button></div>
+<div id="caption"></div>
+</div>
+<div id="scenario"></div>
+<div id="quiz"><h3>你預測會發生什麼？</h3>
+<div id="choices"><button><svg><use href="#still"/></svg>無明顯變化</button><button><svg><use href="#flask"/></svg>一般反應</button><button><svg><use href="#burst"/></svg>可能爆炸</button></div></div>
+<div id="result" aria-live="polite" hidden></div>
+<button id="go" class="primary"></button>
+</section></article>
+<footer>本頁為教學模擬，顏色、粒子大小與時間經過簡化。請勿自行進行實驗。</footer>
+</main>
+<dialog id="dialog"><div class="spread"><h2 id="heading"></h2><button onclick="this.closest('dialog').close()">關閉 ×</button></div><div id="content"></div></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const elements=`1 H 氫 n
+2 He 氦 g
+5 B 硼 s
+6 C 碳 n
+7 N 氮 n
+8 O 氧 n
+10 Ne 氖 g
+12 Mg 鎂 m
+13 Al 鋁 m
+14 Si 矽 s
+16 S 硫 n
+18 Ar 氬 g
+20 Ca 鈣 m
+22 Ti 鈦 m
+24 Cr 鉻 m
+25 Mn 錳 m
+26 Fe 鐵 m
+27 Co 鈷 m
+28 Ni 鎳 m
+29 Cu 銅 m
+30 Zn 鋅 m
+32 Ge 鍺 s
+36 Kr 氪 g
+40 Zr 鋯 m
+47 Ag 銀 m
+50 Sn 錫 m
+54 Xe 氙 g
+74 W 鎢 m
+78 Pt 鉑 m
+79 Au 金 m`.split('\n').map(l=>l.split(' '))
+const bySymbol=Object.fromEntries(elements.map(e=>[e[1],e]))
+const nameOf=s=>bySymbol[s][2]
+const labels=['無明顯變化','一般反應','可能爆炸']
+const key=(a,b)=>[a,b].sort().join('-')
+const catalogue={}
+function add(a,b,scene,eq,product,fx,tone,why){
+ catalogue[key(a,b)]={a,b,scene,eq,product,fx,tone,why,k:fx==='wave'?2:1}
+}
+add('H','O','快速燃燒的情境','2H₂ + O₂ → 2H₂O','水','wave','#90ccff','氫和氧生成水。熱量在短時間內釋放，氣體急速膨脹時可能爆炸。圓環表示壓力波，淡霧是冷卻後的小水滴。單純接觸不一定反應。')
+add('C','O','完全燃燒','C + O₂ → CO₂','二氧化碳','ember','#313140','碳發出紅光並逐漸消耗，生成的二氧化碳是無色氣體。畫面中的小球是分子示意。')
+add('N','H','工業合成氨的情境','N₂ + 3H₂ ⇌ 2NH₃','氨','gas','#80d1ff','氮和氫重新組合成氨。雙向箭頭表示正、逆反應都能進行。這些氣體都是無色的，動畫用不同顏色區分原子。')
+add('N','O','閃電造成的高溫','N₂ + O₂ → 2NO','一氧化氮','gas','#92ddfc','閃電提供能量，使少量氮和氧生成無色的一氧化氮。動畫用不同顏色標出兩種原子。')
+add('Mg','O','燃燒中的鎂','2Mg + O₂ → 2MgO','氧化鎂','flare','#fafaff','鎂燃燒發出強烈白光，冷卻後留下白色的氧化鎂。畫面已降低亮度，真實的強光可能傷眼。')
+add('Fe','O','鐵燃燒的簡化模型','3Fe + 2O₂ → Fe₃O₄','四氧化三鐵','spark','#393846','鐵燃燒時可見橙色火星，生成黑色的四氧化三鐵。潮濕空氣中緩慢形成的鐵鏽，成分與這裡不同。')
+add('Cu','O','銅受熱氧化','2Cu + O₂ → 2CuO','氧化銅','coat','#272636','紅棕色的銅表面逐漸變黑。氧與銅結合形成氧化銅，因此保留所有產物時，固體質量會增加。')
+add('Al','O','新鮮鋁表面接觸空氣','4Al + 3O₂ → 2Al₂O₃','氧化鋁','film','#d7e5ff','鋁表面很快形成緻密、幾乎透明的氧化膜，減慢後續氧化。畫面放大膜的厚度。')
+add('S','O','硫燃燒的情境','S + O₂ → SO₂','二氧化硫','blue','#6d98ff','黃色的硫燃燒會出現藍色火焰，生成無色且刺激呼吸道的二氧化硫。S 是硫的簡寫。')
+add('Zn','O','鋅氧化後逐漸冷卻','2Zn + O₂ → 2ZnO','氧化鋅','cool','#fffdf1','氧化鋅受熱時呈黃色，冷卻後又變白。冷卻時的變色不代表生成另一種新物質。')
+add('Si','O','矽晶片表面熱氧化','Si + O₂ → SiO₂','二氧化矽','film','#d3efff','矽表面會生成一層二氧化矽。它能隔絕電流，在晶片製造中很重要。薄膜已放大。')
+add('Cr','O','新鮮鉻表面接觸空氣','4Cr + 3O₂ → 2Cr₂O₃','氧化鉻(III)','film','#a4dcb3','鉻表面會生成薄而緻密的保護膜。含鉻的不鏽鋼也靠類似機制抵抗腐蝕。膜的顏色與厚度經過放大。')
+add('Ti','O','鈦表面自然氧化','Ti + O₂ → TiO₂','二氧化鈦','film','#ebf3ff','鈦表面會形成以二氧化鈦為主的薄膜，降低進一步腐蝕。實際的薄膜很難直接看見。')
+add('Zr','O','鋯表面自然氧化','Zr + O₂ → ZrO₂','二氧化鋯','film','#d4ecff','緻密的氧化膜能減緩氧繼續接觸內層金屬。這層膜的厚度在動畫中已放大。')
+add('Ca','O','鈣在氧氣中氧化','2Ca + O₂ → 2CaO','氧化鈣','coat','#f7f5eb','有金屬光澤的鈣逐漸覆上白色的氧化鈣。這裡只考慮鈣與氧的反應。')
+add('B','O','硼的高溫氧化','4B + 3O₂ → 2B₂O₃','三氧化二硼','coat','#eeeef7','深色的硼和氧反應後能形成玻璃狀的氧化物。反應前後，硼和氧的原子總數各自不變。')
+add('Sn','O','錫的高溫氧化','Sn + O₂ → SnO₂','二氧化錫','coat','#f7f4ed','錫在此情境下生成白色的二氧化錫。化學式右下角的 2 表示每個錫對應兩個氧。')
+add('Ni','O','鎳受熱氧化','2Ni + O₂ → 2NiO','氧化鎳','coat','#769676','氧化鎳可以呈綠色或黑色，顏色與晶體中的缺陷有關。此處呈現綠色的例子。')
+add('Ge','O','鍺受熱氧化','Ge + O₂ → GeO₂','二氧化鍺','coat','#f0f2ff','灰色的鍺氧化後能生成白色的二氧化鍺。鍺和矽在週期表同一族，這兩種氧化物的化學式很相似。')
+add('W','O','鎢的高溫氧化','2W + 3O₂ → 2WO₃','三氧化鎢','coat','#efcf65','鎢受熱氧化能形成黃色的三氧化鎢。傳統燈泡會隔開氧氣，避免高溫鎢絲快速氧化。')
+add('Co','O','鈷氧化的特定情境','3Co + 2O₂ → Co₃O₄','四氧化三鈷','coat','#252739','鈷可以形成多種氧化物。這個情境呈現的是黑色的四氧化三鈷。')
+add('Mn','O','錳的高溫氧化','3Mn + 2O₂ → Mn₃O₄','四氧化三錳','coat','#724338','錳有多種氧化物。這裡呈現棕黑色的四氧化三錳，其他條件下可能生成不同產物。')
+add('Mg','N','高溫下的鎂與氮','3Mg + N₂ → Mg₃N₂','氮化鎂','coat','#e1ce80','氮氣在常溫下較穩定，在這個情境中卻可以和鎂生成黃綠色的氮化鎂。')
+add('Ti','N','工業鍍膜情境','2Ti + N₂ → 2TiN','氮化鈦','coat','#eaba45','氮化鈦是硬度高的金色材料。看到金色光澤，不一定是金元素。')
+add('Si','N','工業陶瓷製程','3Si + 2N₂ → Si₃N₄','氮化矽','coat','#cdcfd3','矽和氮在特定條件下可生成耐高溫的氮化矽，常用於陶瓷軸承。')
+add('Al','N','工業陶瓷製程','2Al + N₂ → 2AlN','氮化鋁','coat','#e9e8df','氮化鋁能傳導熱，卻不容易讓電流通過，適合作電子元件的散熱材料。')
+add('Si','C','工業合成材料','Si + C → SiC','碳化矽','coat','#4d606b','矽和碳可以生成硬度很高的碳化矽。顏色會隨雜質而不同，這裡以深灰色表示。')
+add('Fe','S','硫化鐵生成的課本模型','Fe + S → FeS','硫化鐵','glow','#303541','鐵與硫發生化學反應時會放熱，冷卻後形成黑色的硫化鐵。產物的性質和原來的鐵、硫不同。')
+add('Ag','S','銀表面硫化的簡化模型','2Ag + S → Ag₂S','硫化銀','coat','#32303b','銀表面生成深色的硫化銀。生活中銀飾變黑常與空氣中的含硫物質有關，這裡用元素反應簡化表示。')
+add('W','C','工業合成硬質材料','W + C → WC','碳化鎢','coat','#737987','鎢和碳可形成堅硬的碳化鎢。即使外觀的改變很小，物質的硬度也可能有很大的變化。')
+const quiet={k:0,fx:'still',scene:'常溫常壓、短時間接觸',eq:'無明顯變化',product:'未觀察到明顯反應'}
+function lookup([a,b]){
+ if(!b)return null
+ if(catalogue[key(a,b)])return catalogue[key(a,b)]
+ if([a,b].some(x=>bySymbol[x][3]==='g'))return {...quiet,why:'這一組包含惰性氣體。它的最外層電子已填滿，通常不容易和其他元素發生化學反應。'}
+ if([a,b].every(x=>bySymbol[x][3]==='m'))return {...quiet,why:'兩塊固態金屬短時間接觸，原子移動很慢，通常沒有明顯化學變化。這與高溫製造合金的情況不同。'}
+ if([a,b].some(x=>['Au','Pt'].includes(x))||['Ag-O','C-N','C-H','Cu-N','Fe-N','H-S','N-S','C-S','C-Fe','Ag-N','H-Si','Cu-H','Fe-H','N-Zn'].includes(key(a,b)))return {...quiet,why:'在這個情境下，短時間內看不出明顯變化。這不代表在所有條件下都不會反應。'}
+ return null
+}
+// All coordinates use a 540 by 280 observation window.
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
+const pi=Math.PI,tau=2*pi,clamp=n=>Math.min(1,Math.max(0,n)),smooth=n=>clamp(n)**2*(3-2*clamp(n))
+const rng=n=>{let x=Math.sin(n*721.51+24.6)*19042.1;return x-Math.floor(x)}
+const palette={m:'#608fff',g:'#b38cff',n:'#2cdeca',s:'#ffa64c',S:'#ffca35',O:'#37dec6',H:'#91d5ff',Cu:'#f69854',Au:'#ffce53',C:'#97abc9',N:'#7594ff'}
+const color=s=>s?palette[s]||palette[bySymbol[s][3]]:'#7985b6'
+function stops(g,colors){colors.forEach((c,i)=>g.addColorStop(i/(colors.length-1),c));return g}
+function circle(x,y,r,c){if(r<=0)return;ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,tau);ctx.fill()}
+function glow(x,y,r,c){if(r>.1)circle(x,y,r,stops(ctx.createRadialGradient(x,y,0,x,y,r),[c+'cc',c+'36',c+'00']))}
+function oval(x,y,w,h,c,ang=0,l=1,a=0,b=tau){ctx.beginPath();ctx.ellipse(x,y,w,h,ang,a,b);ctx.lineWidth=l;ctx.strokeStyle=c;ctx.stroke()}
+function line(x,y,X,Y,c,w){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.lineWidth=w;ctx.strokeStyle=c;ctx.stroke()}
+function textAt(s,x,y,size,c){ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=c;ctx.font='bold '+size+'px Arial';ctx.fillText(s,x,y)}
+function ball(x,y,r,c,s=''){
+ ctx.save();ctx.translate(x,y);ctx.scale(r,r)
+ circle(0,0,1,stops(ctx.createRadialGradient(-.4,-.55,.02,-.05,-.13,1.14),['#f6ffff',c,c,'#182461',c]))
+ circle(0,0,.99,stops(ctx.createLinearGradient(0,-1,0,1),['#ffffff73','#ffffff00','#10123366','#10123300']))
+ oval(0,0,.99,.99,c,0,.025)
+ oval(0,0,.92,.92,'#ffffffaa',-.5,.025,pi,pi*1.7)
+ if(s){
+  for(let i=0;i<85;i++){let t=rng(i)*tau,d=.5+rng(i+33)*.47;circle(d*Math.cos(t),d*Math.sin(t),rng(i+1)*.014,'#ffffff69')}
+  ctx.shadowColor='#10103388';ctx.shadowBlur=7
+  ctx.scale(.02,.02);textAt(s,0,3,37,'white')
+ }
+ ctx.restore()
+}
+function atom(x,y,s,t,dir){
+ ctx.save();ctx.translate(x,y)
+ if(!s){ctx.setLineDash([5,6]);oval(0,0,50,50,'#9eb4ea88',0,2);textAt('?',0,0,32,'#a5b6e1');ctx.restore();return}
+ let c=color(s),a=dir*-.44+.09*Math.sin(t)
+ glow(0,0,107,c)
+ oval(0,0,83,26,c+'99',a,1.3)
+ oval(0,0,69,47,c+'66',-a,1)
+ ball(0,0,53,c,s)
+ oval(0,0,83,26,'#e9ffffb0',a,1.4,0,pi)
+ ctx.rotate(a)
+ let u=t*1.3+(dir>0?.52:2.5),X=83*Math.cos(u),Y=26*Math.sin(u)
+ if(Y>0||Math.abs(X)>50){glow(X,Y,11,c);circle(X,Y,3.2,'white')}
+ ctx.restore()
+}
+function backdrop(t){
+ ctx.fillStyle=stops(ctx.createLinearGradient(0,0,540,230),['#101835','#17244b','#0b1530']);ctx.fillRect(0,0,540,280)
+ glow(269,263,210,'#344891')
+ for(let i=0;i<130;i++)circle(rng(i)*540,(rng(i+130)*280+280-t*(2+i%4)%280)%280,.3+rng(i+65)*.9,i%4?'#a7d8ff68':'#bacdffbb')
+ for(let x=0;x<560;x+=20)for(let y=0;y<280;y+=20)circle(x,y,.65,'#adc1ff32')
+ for(let i=0;i<4;i++)oval(270,213,124+21*i,12+4*i,['#8daaff99','#719bff60','#6b87fc55','#8ca5ed33'][i])
+ oval(270,213,147,16,'#96eaffcc',0,1.5,t*.3,t*.3+.8)
+}
+function ready(t,z=0){
+ ctx.save()
+ let d=103-85*z,r=1-.52*z
+ for(let j=0;j<2;j++){
+  let dir=j*2-1
+  ctx.save();ctx.translate(270+dir*d,132+Math.sin(t*1.4+dir)*4);ctx.scale(r,r);atom(0,0,pair[j],t,dir);ctx.restore()
+ }
+ if(z<.1)textAt('+',270,132,30,'#ccd8ff')
+ ctx.restore()
+}
+function material(col,seed,fade=1){
+ ctx.save();ctx.globalAlpha*=fade
+ for(let i=0;i<48;i++){
+  let x=270+((i%12)-5.5)*10+(rng(i+6)-.5)*14,y=206-Math.floor(i/12)*(13-Math.abs(x-270)*.13)+rng(i+55)*7
+  let r=7+10*rng(i+seed)
+  ctx.fillStyle=stops(ctx.createLinearGradient(x-3,y-r,x+4,y+r),['#ffffff',col,col,'#11182e'])
+  ctx.beginPath()
+  for(let j=0;j<7;j++){let a=j*tau/7,s=r*(.6+.4*rng(seed+j*17+i));ctx.lineTo(x+Math.cos(a)*s,y+Math.sin(a)*s)}
+  ctx.closePath();ctx.fill();line(x-r*.58,y-r*.3,x,y-r*.07,'#ffffff4a',1)
+ }
+ ctx.restore()
+}
+function oxidize(c,tone,p){
+ ctx.save()
+ ctx.translate(270,151);ctx.transform(1,-.11,.05,1,0,0)
+ let fill=(colors,y,h)=>{
+  ctx.fillStyle=stops(ctx.createLinearGradient(-98,y,95,y+h),colors)
+  ctx.fillRect(-98,y,196,h)
+ }
+ ctx.beginPath();ctx.roundRect(-98,-38,196,90,6);ctx.clip()
+ fill([c,'#22253b',c,'#36394e'],39,13)
+ fill([c,'#ffffff',c,c,'#68616a',c],-38,78)
+ for(let i=0;i<105;i++)line(-98,rng(i)*78-38,98,rng(i)*78-38,'#ffffff29',.65)
+ let q=smooth((p-.03)/.87)
+ if(q>0){
+  ctx.save();ctx.beginPath()
+  for(let i=0;i<170;i++){
+   let x=rng(i+33)*196-98,y=rng(i+201)*90-38
+   let r=clamp((q-.33*x/196-rng(i)*.53)*2)*36
+   ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,tau)
+  }
+  ctx.clip();fill([tone,tone,'#525368',tone,tone],-38,90)
+  ctx.fillStyle='#00000050';ctx.fillRect(-98,40,196,12)
+  for(let i=0;i<1350;i++)circle(rng(i)*196-98,rng(i+16)*90-38,rng(i+7)*1.15,i%2?'#ffffff33':'#0000002a')
+  ctx.restore()
+ }
+ line(-98,40,98,40,'#ffffff4f',1.5);ctx.restore()
+}
+function mist(t,opacity){
+ ctx.save();ctx.globalAlpha=clamp(opacity)*.23
+ for(let i=0;i<55;i++){
+  let v=(rng(i)+t*.42)%1
+  let x=270+(rng(i+1)-.5)*(55+v*180)+Math.sin(i+v*6)*13
+  glow(x,192-146*v,13+v*32,'#e2efff')
+ }
+ ctx.restore()
+}
+function flames(t,p,c){
+ ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=p*.45
+ for(let j=0;j<23;j++){
+  let x=226+rng(j)*88,y=188+12*rng(j+8),h=(50+72*rng(j+26))*(1-Math.abs(x-270)*.014)*(1+.24*Math.sin(t*11+j)),tip=x+Math.sin(j+t*7)*14
+  ctx.fillStyle=stops(ctx.createLinearGradient(x,y,x,y-h),['#e0fbff',c+'99',c+'00'])
+  ctx.beginPath();ctx.moveTo(x-13,y);ctx.bezierCurveTo(x-16,y-h*.4,tip+12,y-h*.56,tip,y-h);ctx.bezierCurveTo(tip+24,y-h*.45,x+5,y-h*.31,x+13,y);ctx.fill()
+ }
+ ctx.restore()
+}
+function sparks(t,p,c){
+ ctx.save();ctx.globalCompositeOperation='lighter'
+ for(let i=0;i<92;i++){
+  let u=(t*1.3+rng(i))%1,vx=(rng(i+1)-.5)*396,vy=100+255*rng(i+2)
+  let x=270+vx*u,y=175-vy*u+211*u*u
+  if(y>215)continue
+  ctx.globalAlpha=p*(1-u)
+  line(x,y,x-vx*.036,y+(vy-422*u)*.036,c,1+rng(i+3))
+  glow(x,y,4,c);circle(x,y,1.1,'#fffdfa')
+ }
+ ctx.restore()
+}
+function molecules(r,t,p){
+ const ammonia=r.a==='N'&&r.b==='H',di=r.fx==='ember'||r.fx==='blue'
+ for(let i=0;i< (di?9:8);i++){
+  let x=75+(i%4)*130+Math.sin(i+t)*16,y=96+Math.floor(i/4)*84+Math.cos(t+i)*12
+  if(di){x=270+Math.sin(i*24)*(50+60*p);y=177-((i*.347+t*.25)%1)*130}
+  ctx.save();ctx.globalAlpha=clamp(p)*(di?.68:1);ctx.translate(x,y);ctx.rotate(.4*t+i)
+  let d=di?7:13
+  ball(0,0,d,color(r.a));ball(1.45*d,0,d*(ammonia?.68:.95),color(r.b))
+  if(di||ammonia)ball(r.fx==='blue'?-.73*d:-1.35*d,ammonia?-.4*d:r.fx==='blue'?1.22*d:0,d*(ammonia?.68:.95),color(r.b))
+  if(ammonia)ball(-.15*d,1.18*d,.66*d,color('H'))
+  ctx.restore()
+ }
+}
+function react(r,t,u){
+ if(r.k===0){ready(t);return}
+ if(u<.16){ctx.save();ctx.globalAlpha=1-smooth((u-.11)/.05);ready(t,smooth(u/.16));ctx.restore();return}
+ if(r.fx!=='wave')ctx.globalAlpha=smooth((u-.16)/.07)
+ let p=clamp((u-.16)/.84),hot=smooth(p*6)*(1-smooth((p-.54)*3)),f=r.fx
+ if(f==='wave'){
+  let w=1-smooth(p*2.5)
+  glow(270,146,6+215*w,'#739bfc');glow(270,146,4+105*w,'#e1f5ff')
+  ctx.save();ctx.globalAlpha=w
+  for(let i=0;i<4;i++)oval(270,146,10+p*530+i*7,10+p*475+i*7,'#cdf6ff80',0,3-i*.7)
+  ctx.restore();mist(t,Math.sin(p*pi))
+  for(let i=0;i<48;i++){
+   let q=clamp((p-rng(i)*.45)*2),x=85+365*rng(i+5),y=55+130*rng(i+2)+24*q
+   if(q>0)ball(x,y,q*(1.6+3*rng(i+3)),'#a0dfff')
+  }
+  return
+ }
+ if(f==='gas'){molecules(r,t,smooth(p*3));return}
+ let gas=['ember','blue'].includes(f),c={Cu:'#c56c42',C:'#33333c',S:'#e4bd38',B:'#624f49',Si:'#737787'}[r.a]||'#a7b3c9'
+ glow(270,191,108,r.tone)
+ if(f==='coat'){oxidize(c,r.tone,p);return}
+ material(c,8,1-smooth(p*(gas?1:1.45)))
+ if(!gas&&f!=='film'){
+  if(f==='cool')material('#fad745',9,hot)
+  material(r.tone,9,smooth((p-(f==='cool'?.48:0))*2.2))
+ }
+ if(f==='film'){
+  material(c,8)
+  ctx.save();ctx.globalAlpha=smooth(p*2)
+  ctx.beginPath();ctx.roundRect(190,102,160,44,6);ctx.fillStyle=stops(ctx.createLinearGradient(0,102,0,146),['#f9fbff','#838fac','#495476']);ctx.fill()
+  ctx.fillStyle=r.tone;ctx.fillRect(190,98,160*smooth(p*1.4),8)
+  textAt('表面薄膜放大圖',270,75,14,'#ffffff');ctx.restore()
+ }
+ if(f==='spark'||f==='flare'){
+  let col=f==='spark'?'#ff952a':'#c7dbff'
+  sparks(t,hot,col);glow(270,174,hot*131,col);glow(270,173,hot*88,'#fffefa')
+  if(f==='flare')mist(t,hot)
+ }
+ if(f==='glow'||f==='ember')glow(270,181,119*hot,'#ff6428')
+ if(f==='blue')flames(t,hot,'#205aff')
+ if(gas)molecules(r,t,smooth(p*3))
+}
+let pair=['Mg','O'],guess=-1,done=false,elapsed=0,age=0,last=0,speed=1,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,filter='all',logs=[]
+const picks=[...$('choices').children],duration=4.5
+function icon(x){return '<svg><use href="#'+x+'"/></svg>'}
+function controls(){
+ $('motion').innerHTML=icon(paused?'play':'pause')
+ $('motion').setAttribute('aria-label',paused?'播放動畫':'暫停動畫')
+ $('motion').title=$('motion').getAttribute('aria-label')
+ $('speed').textContent=speed+'× 速度'
+}
+function draw(){
+ if(!canvas.clientWidth||!canvas.clientHeight)return
+ const r=lookup(pair),u=clamp(elapsed/duration)
+ ctx.setTransform(canvas.width/540,0,0,canvas.height/280,0,0)
+ backdrop(age)
+ ctx.save()
+ let ratio=canvas.clientWidth/canvas.clientHeight*280/540
+ ctx.translate(270,140);ctx.scale(Math.min(1,1/ratio),Math.min(1,ratio));ctx.translate(-270,-140)
+ if(done)react(r,u*duration,u)
+ else ready(age)
+ ctx.restore()
+ $('motion').hidden=done&&u>=1
+ let stage=done?(u>=1?'觀察結果':paused?'已暫停':'反應模擬中'):pair.length<2?'等待選擇':r?'等待預測':'未收錄'
+ if(done&&u<1&&r.k===0&&!paused)stage='觀察中'
+ if(done&&u>=.16&&r.k!==0)stage+=' · '+({wave:'壓力波與冷凝',gas:'分子示意',blue:'藍焰與分子示意',ember:'紅熱與分子示意',coat:'時間加速',cool:'時間加速',film:'薄膜放大',glow:'放熱',flare:'亮度已調低',spark:'火星軌跡'}[r.fx])
+ if($('phase').textContent!==stage)$('phase').textContent=stage
+ let label=done&&u>.16?r.product:[0,1].map(i=>pair[i]?nameOf(pair[i])+' '+pair[i]:'？').join('　＋　')
+ if($('caption').textContent!==label)$('caption').textContent=label
+}
+new ResizeObserver(()=>{
+ let scale=Math.min(devicePixelRatio||1,2)
+ canvas.width=Math.round(canvas.clientWidth*scale);canvas.height=Math.round(canvas.clientHeight*scale);draw()
+}).observe(canvas)
+function frame(now){
+ let dt=Math.min(.09,(now-last)/1000)
+ if(!paused&&(!done||elapsed<duration)&&dt>=1/36){age+=dt*speed;last=now;if(done)elapsed+=dt*speed;draw()}
+ requestAnimationFrame(frame)
+}
+$('motion').onclick=()=>{paused=!paused;controls();draw()}
+$('speed').onclick=()=>{speed=speed===1?.5:speed===.5?2:1;controls()}
+function displayCards(){
+ for(let b of $('grid').children){
+  b.hidden=filter!=='all'&&filter!==b.className
+  b.setAttribute('aria-pressed',pair.includes(b.dataset.s))
+ }
+ for(let b of $('tabs').children)b.setAttribute('aria-pressed',b.dataset.type===filter)
+}
+function refresh(){
+ guess=-1;done=false;elapsed=0;displayCards()
+ let r=lookup(pair)
+ $('count').textContent=pair.length+' / 2'
+ $('reset').disabled=!pair.length
+ $('quiz').hidden=pair.length===2&&!r
+ $('result').hidden=true;$('result').innerHTML=''
+ $('scenario').innerHTML='<b>實驗情境</b>'+(r?r.scene:pair.length===2?'尚未收錄這組元素的反應資料，請換一組試試。':'請選出兩種不同的元素。')
+ picks.forEach(b=>{b.disabled=!r;b.setAttribute('aria-pressed',false)})
+ $('go').disabled=!!r||pair.length<2
+ $('go').innerHTML=r?icon('play')+'開始模擬':pair.length===2?icon('shuffle')+'換一組練習':'請選擇兩種元素'
+ draw()
+}
+function moveTo(id){if(innerWidth<=900)$(id).scrollIntoView({behavior:paused?'instant':'smooth',block:'start'})}
+for(let [type,label] of Object.entries({all:'全部 30',m:'金屬',n:'非金屬',s:'類金屬',g:'惰性氣體'})){
+ let b=document.createElement('button');b.dataset.type=type;b.innerHTML=(type==='all'?'':'<span class="dot '+type+'"></span>')+label
+ b.onclick=()=>{filter=type;displayCards()};$('tabs').append(b)
+}
+for(let [num,s,name,type] of elements){
+ let b=document.createElement('button');b.className=type;b.dataset.s=s;b.innerHTML='<small>'+num+'</small><b>'+s+'</b>'+name
+ b.setAttribute('aria-label',name+' '+s+'，原子序 '+num)
+ b.onclick=()=>{
+  if(done)pair=[]
+  if(pair.includes(s))pair=pair.filter(x=>x!==s)
+  else pair=[...pair.slice(-1),s]
+  refresh()
+ };$('grid').append(b)
+}
+$('reset').onclick=()=>{pair=[];filter='all';refresh()}
+let allPairs=[]
+elements.forEach(([,a],i)=>elements.slice(i+1).forEach(([,b])=>{if(lookup([a,b]))allPairs.push([a,b])}))
+function choose(p){pair=p.slice();filter='all';refresh();moveTo('lab')}
+function random(){
+ const options=(Math.random()<.72?allPairs.filter(p=>lookup(p).k):allPairs.filter(p=>!lookup(p).k)).filter(p=>key(...p)!==key(...pair))
+ choose(options[Math.floor(Math.random()*options.length)])
+}
+$('random').onclick=random
+picks.forEach((b,i)=>b.onclick=()=>{guess=i;picks.forEach((c,j)=>c.setAttribute('aria-pressed',i===j));$('go').disabled=false})
+$('go').onclick=()=>{
+ if(done||!lookup(pair))return random()
+ if(guess<0)return
+ let r=lookup(pair),ok=guess===r.k
+ logs.unshift({p:pair.slice(),guess,ok})
+ done=true;elapsed=paused?duration:0
+ $('quiz').hidden=true;$('result').hidden=false
+ $('result').innerHTML='<div class="spread"><b class="'+(ok?'ok':'wrong')+'">'+(ok?'答對了！':'再想想，你選了「'+labels[guess]+'」')+'</b><button id="replay">'+icon('clock')+'重播</button></div><h3>'+labels[r.k]+'</h3>'+(r.k?'<strong>'+r.eq+'</strong>':'')+'<p>'+r.why+'</p>'
+ $('replay').onclick=()=>{paused=false;elapsed=0;controls();draw();moveTo('lab')}
+ $('go').innerHTML=icon('shuffle')+'下一題'
+ draw();moveTo('lab')
+}
+function modal(title,html){$('heading').textContent=title;$('content').innerHTML=html;$('dialog').showModal();$('dialog').scrollTop=0}
+$('guide').onclick=()=>modal('使用說明','<h3>1　選擇兩種元素</h3><p>第一題已選好鎂和氧。點「清除」可重新選擇，選第三張卡會替換最早選的元素。切換分類時會保留選擇。</p><h3>2　依情境預測</h3><p>「無明顯變化」指在指定時間內看不出明顯反應。「一般反應」指形成新物質且本題沒有爆炸現象。「可能爆炸」是快速反應的特殊情境，也會形成新物質。</p><h3>3　觀察並比較</h3><p>按「開始模擬」，用右上方的速度鍵切換慢速、快速和原速。可暫停或重播。無色氣體用小球示意，藍色代表氮、淺藍代表氫、綠色代表氧、灰色代表碳、黃色代表硫。</p><h3>模型範圍</h3><p>30 種元素共有 435 種不同配對，目前有 '+allPairs.length+' 組練習，包含 30 組反應式。未收錄的配對不計分。動畫呈現一種代表性情境，實際結果會受環境影響。切勿模仿。</p>')
+$('historyBtn').onclick=()=>{
+ modal('實驗紀錄','<p>答對 '+logs.filter(l=>l.ok).length+' / '+logs.length+' 題。紀錄只保留到重新整理前。</p>'+logs.map(({p,guess,ok},i)=>{let r=lookup(p);return '<div class="record"><div class="spread"><b class="'+(ok?'ok':'wrong')+'">'+(ok?'✓ ':'✗ ')+p.map(nameOf).join(' ＋ ')+'</b><button data-i="'+i+'">再練一次</button></div><p>'+r.scene+'<br>預測為「'+labels[guess]+'」，答案為「'+labels[r.k]+'」'+(r.k?'<br>'+r.eq:'')+'</p></div>'}).join(''))
+ $('content').querySelectorAll('button').forEach(b=>b.onclick=()=>{$('dialog').close();choose(logs[b.dataset.i].p)})
+}
+controls();refresh();requestAnimationFrame(frame)
+</script></body></html>
